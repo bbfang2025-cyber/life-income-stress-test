@@ -175,12 +175,13 @@ nav{gap:12px}nav a:nth-child(-n+3){display:none}#theme{font-size:13px}
 <section id="compare"><div class="kicker">04 / 05　五年累计收入与两年事前验尸</div><h2>每条路，你要拿什么换？</h2><div id="paths"></div></section>
 <section id="go"><div class="kicker">05 / 05　行动指南</div><h2>100 天，逐项验证。</h2><p id="pref"></p><div id="tabs" class="legend"></div>
 <div id="plan"><h3 id="test"></h3><p id="action"></p><p id="progress" class="meta"></p><div id="checks"></div></div></section>
+<section id="diagnosis"><div class="kicker">最后的判断　/　当前最需要解决的问题</div><h2 id="mainIssue"></h2><p id="reason"></p><div class="split" style="margin-top:28px"><div><b>什么会改变这个判断？</b><p id="alternative"></p></div><div><b>接下来七天，先做取舍</b><p id="experiment"></p></div></div></section>
 <footer>金额单位为万元，按税前劳动收入扣除副业直接成本。五年合计不含基期，缺数据时保留未知。情景推演不保证收益。路线选择和勾选仅本页有效。</footer>
 </div></main>
 <!-- 只替换 DATA 中的 JSON。数字未知填 null。用户文字须 JSON 转义，小于号写为 \u003c。 -->
 <script type="application/json" id="DATA">{
   "context": "模拟案例 · 32 岁 · 杭州 · 大型制造企业运营岗 · 零代码起步 · 每周 6 小时 · 月需 0.6 万 · 安全垫 8 个月",
-  "verdict": "学了五小时 AI，还没问过一个买家。",
+  "verdict": "你已经能替同事省时间，还没试过这件事能不能收费。",
   "base": 18,
   "lost": 18,
   "green": [
@@ -769,6 +770,11 @@ nav{gap:12px}nav a:nth-child(-n+3){display:none}#theme{font-size:13px}
       "[2] ILO · Generative AI and Jobs · 2025-05-20 · 全球职业任务研究，查阅于 2026-12-12",
       "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure"
     ]
+  ],
+  "diagnosis": [
+    "两位同事已经能照着说明独立跑完流程。上周你又花了五小时学 AI，却没有向潜在买家报过价。继续加功能，仍然回答不了第一个订单从哪来。",
+    "同事用的是同一套表，外部团队可能连导入都做不到。如果三人里有两人卡在导入，先修格式兼容，再判断购买意愿。",
+    "按路线 B，先停一周新功能。请三位运营独立试用同一份样表，报 100 元。至少一人实际付款才继续。零单就记录拒绝理由，暂停扩量。"
   ]
 }</script>
 <script>
@@ -817,6 +823,8 @@ d.sources.forEach(([name,url])=>{
  const valid=/^https:\/\//.test(url),link=add($("sources"),valid?"a":"span",name,"source");
  if(valid){link.href=url;link.target="_blank";link.rel="noreferrer noopener"}
 });
+$("mainIssue").textContent=d.verdict;
+["reason","alternative","experiment"].forEach((id,i)=>$(id).textContent=d.diagnosis[i]);
 const preferred=letters.indexOf(d.preferred),checks=rs.map(r=>r.tasks.map(()=>false));
 let current=preferred<0?1:preferred;
 $("pref").textContent=preferred<0?"还没选定路线，可以分别试读三份计划。":"访谈时倾向 "+letters[preferred]+" · "+rs[preferred].title+"。切换预览不会改变这项记录。";
