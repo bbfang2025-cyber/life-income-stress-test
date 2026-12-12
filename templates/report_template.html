@@ -1,73 +1,188 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN">
+<script>if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.className="dark"</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>未来5年收入推演与避坑指南</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0B0F19;color:#edf4ff;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;--g:#46e7b1;--b:#69adff;--r:#ff837d;--y:#ffc561;--m:#a7b5ce;--line:#29364c}
-main{max-width:1192px;padding:0 32px;margin:auto;overflow-wrap:anywhere}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header,footer{padding:22px 0;color:var(--m);font-size:13px;border-bottom:1px solid var(--line)}
-header b,small{letter-spacing:2px;color:var(--g);font:600 13px/1.6 monospace}
-section{margin:48px 0;scroll-margin:24px}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,54px);letter-spacing:-.04em;line-height:1.22;margin:12px 0 16px}
-h2{font-size:clamp(21px,3vw,28px);margin-bottom:18px;line-height:1.4}h2 small{margin-right:14px}
-h3{font-size:19px}p,footer{color:var(--m)}p{margin-top:10px}
-.hero{position:relative;isolation:isolate}.hero svg{position:absolute;right:0;top:-24px;width:36%;z-index:-1}
-#verdict{font-size:clamp(18px,2vw,24px);font-weight:bold;color:var(--y);max-width:75%}
-#context{font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-article,.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#ffffff04,transparent),#131A2A;padding:24px;min-width:0}
-#kpi{margin-top:28px}#kpi article{position:relative;overflow:hidden}
-#kpi article:after{content:"";position:absolute;width:60px;height:60px;right:-14px;top:-24px;background:var(--c);filter:blur(36px)}
-strong{font:650 clamp(34px,4vw,53px)/1.45 system-ui;letter-spacing:-.04em;color:var(--c);font-variant-numeric:tabular-nums}
-em{font:500 16px system-ui;margin-left:5px;color:var(--c)}
-.muted,#kpi p{font-size:14px;color:var(--m);margin:0}
-.green{color:var(--g)}.red{color:var(--r)}
-.point{display:flex;gap:10px;margin-top:14px}.point:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none;margin-top:11px}
-#talent{background:radial-gradient(ellipse at 100% 0,#14665345,transparent 70%),linear-gradient(120deg,#11282a,#111c29);border-color:#26675d;display:flex;flex-direction:column;justify-content:center;padding:32px}
-#formula{font-size:clamp(22px,2.4vw,31px);font-weight:700;line-height:1.55;margin:18px 0}
-.tag,button{display:inline-block;font:inherit;font-size:14px;color:var(--c,var(--g));border:1px solid #34504e;background:#0b151f88;padding:5px 12px;border-radius:9px;margin:3px 6px 3px 0}
-svg{display:block;width:100%;overflow:visible}#radar{max-width:410px;margin:auto}
-#evidence{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}
-button{cursor:pointer;border-color:var(--line);min-height:42px}button[aria-pressed=true],button:focus-visible{outline:1px solid var(--c);background:#263249}
-#plot{margin:18px 0 6px}#plot g[data-i]{cursor:pointer}
-#node{color:var(--c);margin:12px 0}
-table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
-td,th{padding:7px 3px;border-top:1px solid var(--line)}th:first-child{text-align:left;color:var(--c,var(--m))}
-#cards article{border-top:2px solid var(--c)}#cards h3{color:var(--c)}#cards strong{font-size:36px}
-#cards p{font-size:15px}#cards b{display:block;margin-top:17px;font-size:14px}#cards .point{font-size:14px;--c:var(--r)}
-#first{background:linear-gradient(110deg,#173332,#111c2c);border-color:#245e54}
-#test{font-size:24px;margin-top:10px}
-label{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
-input{accent-color:var(--g);width:21px;height:21px;flex:none}input:checked~span{text-decoration:line-through;color:var(--m)}label b{white-space:nowrap;color:var(--g)}
-@media(max-width:860px){#cards,.two{grid-template-columns:1fr}.hero svg{opacity:.35}#verdict{max-width:100%}main{padding:0 20px}article,.panel,#talent{padding:18px}}
-@media(max-width:620px){main{padding:0 14px}section{margin:32px 0}.grid{gap:10px}#kpi{grid-template-columns:1fr}#kpi article{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 16px}#kpi div{grid-row:1/3;grid-column:2}strong{font-size:30px}#kpi p{font-size:12px}.hero svg{display:none}header{font-size:11px}header b{letter-spacing:0}#chart{padding:12px}button{font-size:12px;padding:4px 6px;margin-right:4px}table{font-size:12px}td,th{padding:7px 1px}label{align-items:flex-start}#evidence{grid-template-columns:1fr}#radar{margin:10px auto}h1{max-width:10em;text-wrap:balance}#test{font-size:20px}}
+*{box-sizing:border-box}
+:root{--bg:#0b0f19;--fg:#f2f1e9;--sub:#acbaca;--line:#ffffff25;--mint:#76e5c2;--amber:#ffca80;--red:#ff9588;--serif:"Songti SC","STSong","SimSun",serif;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1250px;padding:0 5%;margin:auto}
+header,nav,.flex,.stats,.legend,.buttons,label{display:flex;align-items:center;gap:18px}
+header,.flex{justify-content:space-between}
+header{height:68px;border-bottom:1px solid var(--line);font-size:14px}
+header b{letter-spacing:2px}header b:before{content:"◒";color:var(--amber);font-size:20px;vertical-align:middle;margin-right:10px}
+a{color:var(--sub);text-decoration:none}a:hover{color:white}
+h1,h2,h3,p,figure{margin:0}h1,h2,blockquote{font-family:var(--serif);font-weight:600;line-height:1.32}
+h1{font-size:clamp(36px,4.4vw,66px);letter-spacing:1px;text-wrap:balance}h2{font-size:clamp(28px,3.1vw,44px);margin:14px 0 22px}
+h3{font-size:20px;line-height:1.5}p{color:var(--sub);margin:10px 0}
+small,.meta,footer{font-size:13px;color:var(--sub)}
+.num,small,button,table{font-variant-numeric:tabular-nums}
+.kicker{color:var(--amber);letter-spacing:3px;font:13px/1.6 Georgia,var(--serif)}
+
+.top{isolation:isolate;position:relative;background:linear-gradient(160deg,#101d29,#0b0f19 83%)}
+.intro{padding:46px 0 30px;max-width:75%}
+#vision{color:#e0e4e1;font-size:18px;max-width:38em;margin:14px 0 4px}
+.stage{border:1px solid #ffffff28;background:linear-gradient(115deg,#131e2bee,#111825f5);border-radius:14px;padding:24px 30px 20px;box-shadow:0 22px 60px #0002}
+button{cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
+.buttons button{border:1px solid #ffffff38;border-radius:30px;font-size:14px;padding:6px 15px;white-space:nowrap}
+.buttons button:hover{background:#ffffff12}
+.legend{margin:20px 0 0;gap:24px}
+.legend button{display:flex;align-items:center;gap:8px;text-align:left;font-size:15px;color:var(--sub);border-bottom:2px solid transparent;padding:4px 0}
+.legend i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.legend button[aria-pressed=true]{color:var(--c);border-color:currentColor}
+.legend b{color:var(--c);font-size:19px;font-weight:500;min-width:3em}
+svg{display:block;width:100%;overflow:visible}
+#plot{margin:6px 0 0;touch-action:pan-y}
+#plot [data-route]{cursor:pointer}
+#note{color:var(--current);font-size:15px}
+summary{cursor:pointer;color:var(--sub);font-size:14px;padding:10px 0}
+details{border-top:1px solid var(--line);margin-top:13px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 3px}th:first-child{text-align:left;color:var(--c)}
+.stats{padding:32px 0;align-items:stretch;gap:0}
+.stats>div{flex:1;padding:0 4%;border-left:1px solid var(--line)}.stats>div:first-child{padding-left:0;border:none}
+.num{font:normal clamp(34px,4vw,54px)/1.25 Georgia,serif;color:var(--c)}em{font:normal 15px system-ui;margin-left:6px}
+section{padding:64px 0;border-top:1px solid var(--line);scroll-margin:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+.split>*{min-width:0}
+.good{color:var(--mint)}.bad{color:var(--red)}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.quote{border-left:2px solid var(--amber);padding:0 0 0 18px;margin:26px 0;color:var(--amber)}
+.paper{background:#e8e6dc;color:#182633}
+.paper p,.paper small{color:#445962}.paper .kicker{color:#80602f}
+.paper section{border:none}.paper .item{border-color:#23354133}
+#radar{max-width:420px;margin:auto}
+#evidence{font-size:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+#formula{font:600 clamp(24px,2.7vw,38px)/1.6 var(--serif);margin:22px 0}
+#formula div:last-child{color:#006e60}
+#tags span{display:inline-block;border:1px solid #22635550;border-radius:30px;padding:3px 12px;margin:4px 6px 10px 0;color:#185849;font-size:14px}
+#paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+#paths article{border-top:2px solid var(--c);padding-top:18px}
+#paths button{color:var(--c);display:block;text-align:left;font-weight:600}
+#paths .num{font-size:40px;margin:12px 0}
+#paths article p{font-size:15px}
+#paths h3{font-size:15px;margin-top:20px}
+#paths article .item{font-size:15px;color:#ffd0c9}
+#plan{padding:30px 0;margin:26px 0 0;border-top:1px solid var(--current)}
+#test{font-size:clamp(22px,2.3vw,32px);color:var(--current)}
+label{cursor:pointer;padding:18px 0;border-bottom:1px solid var(--line)}
+input{flex:none;accent-color:var(--current);width:20px;height:20px;margin:0}
+label b{white-space:nowrap;color:var(--current)}input:checked~span{text-decoration:line-through;color:var(--sub)}
+footer{border-top:1px solid var(--line);padding:24px 0 46px}
+@media(max-width:850px){
+.split,#paths{grid-template-columns:1fr;gap:30px}
+.intro{max-width:88%}.legend{gap:14px}.legend button{font-size:14px}
+#paths article{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#paths article>button,#paths article>.num{grid-column:1/-1}
+}
+@media(max-width:630px){
+body{font-size:15px}.wrap{padding:0 4%}header{height:54px}nav{gap:12px;font-size:12px}header b{letter-spacing:0;font-size:12px}header b:before{margin-right:4px}
+.intro{max-width:100%;padding:50px 0 22px}h1{font-size:clamp(27px,7.4vw,39px)}#vision{font-size:16px}
+.stage{padding:16px 12px}.buttons{gap:6px}.buttons button{padding:5px 9px;font-size:12px}
+.flex{gap:6px;flex-wrap:wrap}.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:14px 0 0}.legend button{display:block;font-size:12px}.legend i{display:inline-block;margin-right:4px;width:6px;height:6px}.legend b{display:block;font-size:18px}
+.stats{padding:24px 0}.stats>div{padding:0 8px}.stats>div:last-child{padding-right:0}.stats small{font-size:11px}.num{font-size:clamp(23px,6.6vw,33px)}em{font-size:12px;margin-left:2px}
+section{padding:40px 0}#paths article{display:block}#evidence{grid-template-columns:1fr}table{font-size:11px}td,th{padding:6px 1px}
+label{align-items:flex-start;gap:10px}#note{font-size:14px}
+}
+
+/* 印刷网格与日夜配色 */
+:root{--bg:#f6f5f0;--fg:#191919;--sub:#545653;--line:#19191935;--amber:#c92d10;--mint:#00695c;--red:#bb301b;--serif:Arial,"Microsoft YaHei",sans-serif;--a:#2256bc;--b:#00705c;--c:#d13913;--shade:#eae9e3;color-scheme:light}
+:root.dark{--bg:#111518;--fg:#f5f3ea;--sub:#b6bec1;--line:#ffffff42;--amber:#ff7756;--red:#ff9588;--mint:#78d8bc;--a:#83b5ff;--b:#76e5c2;--c:#ff916d;--shade:#1b2125;color-scheme:dark}
+body{font-family:Arial,"Microsoft YaHei",sans-serif}
+.top,.paper,.stage{background:none;color:inherit}
+.paper p,.paper small{color:var(--sub)}.paper .kicker,#formula div:last-child{color:var(--amber)}
+.paper .item,#tags span{border-color:var(--line)}#tags span,#paths article .item{color:var(--fg)}
+.wrap{max-width:1540px;padding:0 5%}
+header{border-bottom:2px solid var(--fg);height:76px}
+header b{letter-spacing:0;font-size:16px}header b:before{display:inline-block;content:"";background:var(--amber);height:19px;width:19px;vertical-align:-3px}
+nav{gap:26px}a:hover{color:var(--amber)}
+#theme{font-size:14px;color:var(--fg);border-bottom:1px solid}
+.heroGrid{display:grid;grid-template-columns:34% minmax(0,1fr);gap:4%;padding:48px 0 42px}
+.intro{padding:0;max-width:none;display:flex;flex-direction:column;align-items:start}
+.index{font:700 14px Arial;letter-spacing:.08em;color:var(--amber)}
+h1{font-size:clamp(46px,4.8vw,80px);letter-spacing:-.055em;line-height:1.12;margin:32px 0}
+h1 span{color:var(--amber)}#vision{color:var(--fg);font-size:18px;max-width:22em;line-height:1.65;margin:0 0 24px}
+#context{margin-top:auto;max-width:28em}
+.stage{box-shadow:none;border:0;border-radius:0;padding:0;min-width:0}
+.buttons button,#tags span{border-radius:0;border-color:var(--line)}
+.buttons button:hover{background:var(--shade)}
+#play{background:var(--fg);color:var(--bg)}
+.legend{gap:24px}.legend button,.legend b{font-size:16px}.legend i{border-radius:0}
+.num{font-family:Arial,sans-serif;font-weight:600;letter-spacing:-.04em}
+.stats{border-top:1px solid var(--fg)}
+.stats>div{display:flex;justify-content:space-between;align-items:center}
+.stats>div:last-child{padding-right:0}
+.kicker{font:700 15px Arial,"Microsoft YaHei",sans-serif;letter-spacing:.04em}
+h2{letter-spacing:-.035em}
+.paper{background:var(--shade)}
+#market{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+#market article{border-top:2px solid var(--fg);padding:18px 0}
+.source{display:block;font-size:13px;padding:8px 0;color:var(--sub)}
+.source[href]{text-decoration:underline;text-underline-offset:3px}
+#checks details{margin:0;border-top:1px solid var(--fg)}
+#checks summary{font-weight:bold;color:var(--fg);font-size:18px;padding:18px 0}
+#checks label{align-items:baseline;display:grid;grid-template-columns:22px 145px 1fr;padding:16px 0}
+#checks input{align-self:start;margin-top:4px}
+#checks small{display:block;font-size:14px}
+#progress{font-size:16px;color:var(--fg)}
+#checks b{font-size:14px}#checks label:last-child{border:none}
+@media(max-width:1100px){
+.heroGrid{grid-template-columns:30% minmax(0,1fr);gap:3%}
+.legend{gap:12px}.legend button,.legend b{font-size:14px}h1{font-size:4.4vw}
+.stats>div{display:block}
+}
+@media(max-width:900px){
+.heroGrid,#market{display:block}.heroGrid{padding:28px 0}
+.intro{margin:0 0 24px}h1{font-size:5.6vw;margin:14px 0}h1 br{display:none}
+#vision,#context{max-width:none}#vision{margin:0 0 8px;font-size:16px}
+}
+@media(max-width:630px){
+.wrap{padding:0 4%}header{height:55px}header b{font-size:13px}header b:before{width:13px;height:13px;vertical-align:-1px}
+nav{gap:12px}nav a:nth-child(-n+3){display:none}#theme{font-size:13px}
+.index{font-size:11px}h1{font-size:8.4vw;line-height:1.16}h1 br{display:block}
+.heroGrid{padding:22px 0}#vision{font-size:15px}#context{font-size:12px}
+.legend{gap:6px}.legend button{font-size:12px}.legend b{font-size:18px}
+#checks label{grid-template-columns:24px 1fr;gap:2px 10px}#checks label span{grid-column:2}
+#checks summary{font-size:15px}.stats>div{padding:0 6px}
+}
 </style>
+<div class="top">
+
+<div class="wrap">
+<header><b>五年收入推演</b><nav><a href="#research">行业</a><a href="#read">复盘</a><a href="#gift">天赋</a><a href="#compare">避坑</a><a href="#go">行动</a><button id="theme"></button></nav></header>
+<div class="heroGrid"><div class="intro"><div class="index">01 / 05　 INCOME STUDY</div><h1>未来五年，<br><span>靠什么赚钱？</span></h1><p id="vision"></p><div id="context" class="meta"></div></div>
+<figure class="stage">
+<div class="flex"><div><b id="when">第 5 年</b>　<small>年收入 / 万元</small></div><div class="buttons"><button id="play">↻ 回放推演</button><button id="end">看结果</button></div></div>
+<div id="choices" class="legend"></div>
+<svg id="plot" role="group" aria-label="未来五年三条年收入路线"></svg>
+<div id="note"></div>
+<details><summary>逐年明细与首年冷启动</summary><table id="annual"></table><div id="half"></div></details>
+</figure></div>
+<div class="stats" id="stats"></div>
+</div></div>
 <main>
-<header><b>◩　INCOME LAB　 /　05Y</b><span>职业压力测试　·　情景推演</span></header>
-<section class="hero"><svg id="art" viewBox="0 0 400 184" aria-hidden="true"></svg>
-<small>01　/　收入体检</small><h1>未来5年收入推演与避坑指南</h1><div id="verdict"></div><p id="context"></p><div class="grid" id="kpi"></div></section>
-<section><h2><small>02</small>红绿灯体检 · 优势变负债</h2><div class="grid two" id="lights"></div></section>
-<section><h2><small>03</small>你的隐藏天赋与四维变现雷达图</h2><div class="grid two">
-<article><div class="row"><b>能力证据</b><span class="muted">每轴 0–100 分</span></div><svg id="radar" viewBox="0 0 360 310" role="img" aria-label="四维变现证据雷达图"></svg><div id="evidence" class="muted"></div></article>
-<article id="talent"><small>✦　隐藏天赋定位　/　路线 B</small><div id="formula"></div><div id="tags"></div><p id="insight"></p></article></div></section>
-<section><h2><small>04</small>三条路，五年收入怎么走？</h2><article id="chart">
-<div class="row"><div id="buttons"></div><span class="muted">年收入 · 万元　/　点选路线</span></div>
-<svg id="plot" role="group" aria-label="第0到5年收入曲线"></svg>
-<div id="node" aria-live="polite"></div>
-<table id="annual"></table><p class="muted" style="margin-top:14px">首年冷启动　·　上半年 / 下半年（万元）</p><div id="half" class="row"></div>
-</article></section>
-<section><h2><small>05</small>三路对比 · 两年后，为什么失败？</h2><div class="grid" id="cards"></div></section>
-<section><h2><small>06</small>第一块多米诺</h2><article id="first"><small>未来 7 天　/　只做这一次验证</small><h3 id="test"></h3><p id="action"></p></article><div id="checks"></div>
-<p class="muted" id="progress"></p></section>
-<footer>五年合计按第 1–5 年税前劳动收入计算，副业扣直接成本。情景假设仅供检验，不保证收益。<br>资产分取四轴均值，反映当前证据强度。勾选仅在本次页面有效。</footer>
-</main>
-<!-- 只替换下方 DATA 中的 JSON。数字示例 0 须换为实际数值，文本必须做 JSON 转义，小于号写成 \u003c。 -->
+<div class="wrap"><section id="research"><div class="kicker">02 / 05　行业与岗位</div><h2>工作里的哪一步正在变？</h2><div id="market"></div><p id="ask" class="quote"></p><details><summary>查阅依据与适用范围</summary><div id="sources"></div></details></section><section id="read"><div class="kicker">03 / 05　经历复盘</div><h2 id="verdict"></h2>
+<div class="split"><div><h3 class="good">能带走的本事</h3><div id="green"></div></div><div><h3 class="bad">优势在什么时候拖了后腿</h3><div id="red"></div></div></div>
+<div class="split" style="margin-top:28px"><div><b>做成的那一次</b><p id="story"></p></div><div><b>换个场景，还成立吗？</b><p id="counter"></p></div></div><div class="quote" id="question"></div>
+</section></div>
+<div class="paper"><div class="wrap"><section id="gift"><div class="kicker">03 / 05　隐藏天赋与变现</div>
+<div class="split"><div><h2>哪一步值得别人付钱？</h2><div id="formula"></div><div id="tags"></div><p id="insight"></p></div>
+<div><svg viewBox="0 0 360 310" id="radar" role="img" aria-label="四维变现雷达图"></svg><div id="evidence"></div><p><small>资产分取四轴均值。每轴满分 100，衡量已有证据。</small></p></div></div>
+</section></div></div>
+<div class="wrap">
+<section id="compare"><div class="kicker">04 / 05　五年累计收入与两年事前验尸</div><h2>每条路，你要拿什么换？</h2><div id="paths"></div></section>
+<section id="go"><div class="kicker">05 / 05　行动指南</div><h2>100 天，逐项验证。</h2><p id="pref"></p><div id="tabs" class="legend"></div>
+<div id="plan"><h3 id="test"></h3><p id="action"></p><p id="progress" class="meta"></p><div id="checks"></div></div></section>
+<footer>金额单位为万元，按税前劳动收入扣除副业直接成本。五年合计不含基期，缺数据时保留未知。情景推演不保证收益。路线选择和勾选仅本页有效。</footer>
+</div></main>
+<!-- 只替换 DATA 中的 JSON。数字未知填 null。用户文字须 JSON 转义，小于号写为 \u003c。 -->
 <script type="application/json" id="DATA">{
   "context": "{{context}}",
   "verdict": "{{verdict}}",
-  "base": 0,
-  "lost": 0,
+  "base": null,
+  "lost": null,
   "green": [
     "{{green1}}",
     "{{green2}}"
@@ -77,10 +192,10 @@ input{accent-color:var(--g);width:21px;height:21px;flex:none}input:checked~span{
     "{{red2}}"
   ],
   "scores": [
-    0,
-    0,
-    0,
-    0
+    null,
+    null,
+    null,
+    null
   ],
   "evidence": [
     "{{evidence1}}",
@@ -102,15 +217,15 @@ input{accent-color:var(--g);width:21px;height:21px;flex:none}input:checked~span{
   "routes": [
     {
       "half": [
-        0,
-        0
+        null,
+        null
       ],
       "years": [
-        0,
-        0,
-        0,
-        0,
-        0
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "node": "{{node}}",
       "basis": "{{basis}}",
@@ -119,19 +234,171 @@ input{accent-color:var(--g);width:21px;height:21px;flex:none}input:checked~span{
       "alerts": [
         "{{alerts1}}",
         "{{alerts2}}"
+      ],
+      "title": "{{title}}",
+      "life": "{{life}}",
+      "test": "{{test}}",
+      "action": "{{action}}",
+      "goals": [
+        "{{goals1}}",
+        "{{goals2}}",
+        "{{goals3}}",
+        "{{goals4}}"
+      ],
+      "tasks": [
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ]
       ]
     },
     {
       "half": [
-        0,
-        0
+        null,
+        null
       ],
       "years": [
-        0,
-        0,
-        0,
-        0,
-        0
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "node": "{{node}}",
       "basis": "{{basis}}",
@@ -140,19 +407,171 @@ input{accent-color:var(--g);width:21px;height:21px;flex:none}input:checked~span{
       "alerts": [
         "{{alerts1}}",
         "{{alerts2}}"
+      ],
+      "test": "{{test}}",
+      "action": "{{action}}",
+      "title": "{{title}}",
+      "life": "{{life}}",
+      "goals": [
+        "{{goals1}}",
+        "{{goals2}}",
+        "{{goals3}}",
+        "{{goals4}}"
+      ],
+      "tasks": [
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ]
       ]
     },
     {
       "half": [
-        0,
-        0
+        null,
+        null
       ],
       "years": [
-        0,
-        0,
-        0,
-        0,
-        0
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "node": "{{node}}",
       "basis": "{{basis}}",
@@ -161,100 +580,343 @@ input{accent-color:var(--g);width:21px;height:21px;flex:none}input:checked~span{
       "alerts": [
         "{{alerts1}}",
         "{{alerts2}}"
+      ],
+      "title": "{{title}}",
+      "life": "{{life}}",
+      "test": "{{test}}",
+      "action": "{{action}}",
+      "goals": [
+        "{{goals1}}",
+        "{{goals2}}",
+        "{{goals3}}",
+        "{{goals4}}"
+      ],
+      "tasks": [
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          1,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          2,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          3,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ],
+        [
+          4,
+          "{{日期}}",
+          null,
+          "{{动作}}",
+          "{{验收}}"
+        ]
       ]
     }
   ],
-  "test": "{{test}}",
-  "action": "{{action}}",
-  "checks": [
-    "{{checks1}}",
-    "{{checks2}}",
-    "{{checks3}}"
+  "vision": "{{vision}}",
+  "story": "{{story}}",
+  "counter": "{{counter}}",
+  "question": "{{question}}",
+  "preferred": null,
+  "market": [
+    "{{market1}}",
+    "{{market2}}",
+    "{{market3}}"
+  ],
+  "follow": "{{follow}}",
+  "sources": [
+    [
+      "{{sources11}}",
+      "{{sources12}}"
+    ],
+    [
+      "{{sources21}}",
+      "{{sources22}}"
+    ]
   ]
 }</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),d=JSON.parse($("DATA").textContent);
-const fmt=n=>String(+n.toFixed(2)),sum=a=>a.reduce((x,y)=>x+y,0);
-const colors=["#69adff","#46e7b1","#ffc561"],names=["A 稳守主业","B 副业复利","C 跨界换道"],rs=d.routes,totals=rs.map(r=>sum(r.years));
-function add(parent,tag,txt="",cl="",color=""){
- const e=document.createElement(tag);e.textContent=txt;e.className=cl;
- if(color)e.style.setProperty("--c",color);parent.append(e);return e
+const colors=["var(--a)","var(--b)","var(--c)"],rs=d.routes,letters="ABC";
+const known=Number.isFinite,fmt=n=>known(n)?String(+n.toFixed(2)):"待核";
+const sum=a=>a.every(known)?a.reduce((m,n)=>m+n,0):null;
+const totals=rs.map(r=>sum(r.years)),series=rs.map(r=>[d.base,...r.years]);
+function add(p,tag,t="",cls="",color=""){
+ const e=document.createElement(tag);e.textContent=t;e.className=cls;if(color)e.style.setProperty("--c",color);p.append(e);return e
 }
-function svg(root,tag,attrs,txt=""){
- const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
- for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
- el.textContent=txt;root.append(el);return el
+function svg(p,tag,attrs,t=""){
+ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const k in attrs)e.setAttribute(k,attrs[k]);e.textContent=t;p.append(e);return e
 }
-function line(root,x1,y1,x2,y2,stroke="#344158"){svg(root,"line",{x1,y1,x2,y2,stroke})}
-function label(root,x,y,t,fill="#b3c2da",size=13,anchor="middle"){
- svg(root,"text",{x,y,fill,"font-size":size,"text-anchor":anchor,"font-weight":550},t)
+function txt(p,x,y,t,fill="var(--sub)",size=13,anchor="middle"){
+ return svg(p,"text",{x,y,fill,"font-size":size,"text-anchor":anchor},t)
 }
-for(let i=0;i<24;i++)svg($("art"),"path",{d:"M 2 147 Q 104 "+(166-i*3)+" 186 "+(118+i*2)+" T 398 "+(6+i*5),fill:"none",stroke:colors[i<12?1:0],opacity:.36-i*.01})
-for(const k of ["verdict","context","insight","test","action"])$(k).textContent=d[k];
-[["单一收入依赖度",d.base?Math.round(d.lost/d.base*100):"—","%","离开平台即失去 "+d.lost+" 万","var(--r)"],["隐藏可复用资产分",Math.round(sum(d.scores)/4),"/ 100","四维证据均值",colors[1]],["五年最大收入差值",fmt(Math.max(...totals)-Math.min(...totals)),"万","累计最高 − 累计最低",colors[2]]].forEach(([t,n,u,h,c])=>{
- const a=add($("kpi"),"article","","",c);add(a,"b",t);const v=add(a,"div");add(v,"strong",n);add(v,"em",u);add(a,"p",h)
-});
-[d.green,d.red].forEach((items,i)=>{
- const a=add($("lights"),"article","","",i?"var(--r)":"var(--g)");
- add(a,"h3",i?"红灯　/　正在拖累你的习惯":"绿灯　/　能带走的筹码",i?"red":"green");
- items.forEach(t=>add(a,"div",t,"point"))
-});
-const radar=$("radar"),pts=arr=>arr.map((v,i)=>[180+[0,1,0,-1][i]*v,143+[-1,0,1,0][i]*v].join(",")).join(" ");
-for(let n=25;n<=100;n+=25)svg(radar,"polygon",{points:pts(Array(4).fill(n)),stroke:"#3a4b63",fill:"none"});
-line(radar,80,143,280,143);line(radar,180,43,180,243);
-svg(radar,"polygon",{points:pts(d.scores),stroke:colors[1],"stroke-width":2,fill:"#46e7b138",style:"filter:drop-shadow(0 0 7px #46e7b14d)"});
-["问题拆解","工具 / AI","痛点共情","产品交付"].forEach((t,i)=>{
- const x=[180,320,180,40][i],y=[12,133,265,133][i];
- label(radar,x,y,t,"#e1eafa",14);label(radar,x,y+26,d.scores[i],colors[1],17);
- const [cx,cy]=pts(d.scores).split(" ")[i].split(",");svg(radar,"circle",{cx,cy,r:4,fill:colors[1]});
+for(const key of ["vision","context","verdict","story","counter","question","insight"])$(key).textContent=d[key];
+for(const key of ["green","red"])d[key].forEach(s=>add($(key),"div",s,"item"));
+d.formula.forEach((t,i)=>add($("formula"),"div",["","＋ ","→ "][i]+t));
+d.tags.forEach(t=>add($("tags"),"span",t));
+const metrics=[
+ ["单一收入依赖",d.base>0&&known(d.lost)?Math.round(d.lost/d.base*100):null,"%","var(--red)"],
+ ["复用资产分",known(sum(d.scores))?Math.round(sum(d.scores)/4):null,"分",colors[1]],
+ ["五年累计差额",totals.every(known)?Math.max(...totals)-Math.min(...totals):null,"万",colors[2]]];
+metrics.forEach(([t,n,u,c])=>{const a=add($("stats"),"div","","",c);add(a,"small",t);const b=add(a,"div",fmt(n),"num");if(known(n))add(b,"em",u)});
+const radar=$("radar"),point=(i,v)=>[180+[0,1,0,-1][i]*v,146+[-1,0,1,0][i]*v];
+const polygon=(a,stroke,fill)=>svg(radar,"polygon",{points:a.map((n,i)=>point(i,n).join(",")).join(" "),stroke,fill});
+for(let i=1;i<=4;i++)polygon(Array(4).fill(i*25),"#859e9b","none");
+if(d.scores.every(known))polygon(d.scores,"var(--mint)","#14826a38");
+["问题拆解","工具杠杆","痛点理解","产品交付"].forEach((t,i)=>{
+ const x=[180,320,180,40][i],y=[13,134,266,134][i],n=d.scores[i];
+ txt(radar,x,y,t,"var(--fg)",14);txt(radar,x,y+25,fmt(n),"var(--mint)",17);
+ if(known(n)){const [cx,cy]=point(i,n);svg(radar,"circle",{cx,cy,r:4,fill:"#00685e"})}
  add($("evidence"),"span",t+" · "+d.evidence[i])
 });
-d.formula.forEach((t,i)=>add($("formula"),"div",["","＋ ","→ "][i]+t,i===2?"green":""));
-d.tags.forEach(t=>add($("tags"),"span",t,"tag"));
-const series=rs.map(r=>[d.base,...r.years]),plot=$("plot");
-let active=1;
-const headings=["当前","1年","2年","3年","4年","5年"];
-const tr=add($("annual"),"tr");["路线",...headings].forEach(t=>add(tr,"th",t));
-rs.forEach((r,i)=>{
- const c=colors[i],b=add($("buttons"),"button",names[i],"",c);
- for(const ev of ["click","mouseenter","focus"])b.addEventListener(ev,()=>select(i));
- const row=add($("annual"),"tr","","",c);add(row,"th","ABC"[i]);series[i].forEach(v=>add(row,"td",fmt(v)));
- const cell=add($("half"),"div","ABC"[i]+"　"+r.half.map(fmt).join("　/　"));
- cell.style.cssText="color:"+c+";flex:1 1 175px";
- const peak=Math.max(1,...rs.flatMap(t=>t.half.map(Math.abs)));
- r.half.forEach((v,j)=>{
-  const bar=add(cell,"div");
-  bar.style.cssText="height:6px;border-radius:4px;margin:6px 0;background:"+(v<0?"var(--r)":c)+";opacity:"+(j?1:.56)+";width:"+Math.abs(v)*100/peak+"%"
- });
- const a=add($("cards"),"article","","",c);
- add(a,"h3",names[i]);add(a,"strong",fmt(totals[i]));add(a,"em","万 / 五年");
- add(a,"p",r.node).style.color=c;add(a,"p",r.basis);
- add(a,"b","不可逆代价");add(a,"p",r.cost);add(a,"b","两年后失败的主因");add(a,"p",r.death);
- add(a,"b","90 天止损红灯","red");r.alerts.forEach(t=>add(a,"div",t,"point"))
+function themeLabel(){$("theme").textContent=document.documentElement.classList.contains("dark")?"☀ 浅色":"◐ 深色"}
+themeLabel();$("theme").onclick=()=>{document.documentElement.classList.toggle("dark");themeLabel()};
+["行业动向","岗位里受影响的任务","AI 能做什么，谁来把关"].forEach((t,i)=>{
+ const a=add($("market"),"article");add(a,"h3",t);add(a,"p",d.market[i])
 });
-function select(i){
- active=i;Array.from($("buttons").children).forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
- $("node").style.color=colors[i];$("node").textContent=names[i]+"　·　"+rs[i].node;
- const width=Math.max(330,Math.round(plot.getBoundingClientRect().width)),H=width<600?255:318;
- const lo=Math.min(0,...series.flat()),hi=Math.max(1,...series.flat()),step=Math.ceil((hi-lo)/4*10)/10;
- const x=j=>57+j*(width-82)/5,y=v=>H-37-(v-lo)/(step*4)*(H-72);
- plot.replaceChildren();plot.setAttribute("viewBox","0 0 "+width+" "+H);
- for(let j=0;j<=4;j++){let v=lo+step*j;line(plot,38,y(v),width-12,y(v));label(plot,34,y(v)+4,fmt(v),"#a4b4cd",11,"end")}
- headings.forEach((t,j)=>label(plot,x(j),H-9,t));
- for(const k of [0,1,2].sort((a,b)=>Number(a===i)-Number(b===i))){
- const on=k===i,c=colors[k],g=svg(plot,"g",{"data-i":k,opacity:on?1:.53});
- const points=series[k].map((v,j)=>x(j)+","+y(v)).join(" ");
- svg(g,"polyline",{points,fill:"none",stroke:c,"stroke-width":on?3.5:2,"stroke-linejoin":"round","stroke-dasharray":on?"none":"6 4"});
- svg(g,"polyline",{points,fill:"none",stroke:"transparent","stroke-width":15});
- series[k].forEach((v,j)=>{
- svg(g,"circle",{cx:x(j),cy:y(v),r:on?5:3,fill:c,stroke:"#131a2a","stroke-width":2});
- if(on)svg(g,"text",{x:x(j),y:y(v)-13,fill:c,stroke:"#131a2a","stroke-width":5,"paint-order":"stroke","font-size":width<520?12:15,"font-weight":700,"text-anchor":"middle"},fmt(v))
- });
- if(!on)for(const e of ["mouseenter","click"])g.addEventListener(e,()=>select(k))
- }
+$("ask").textContent=d.follow;
+d.sources.forEach(([name,url])=>{
+ const valid=/^https:\/\//.test(url),link=add($("sources"),valid?"a":"span",name,"source");
+ if(valid){link.href=url;link.target="_blank";link.rel="noreferrer noopener"}
+});
+const preferred=letters.indexOf(d.preferred),checks=rs.map(r=>r.tasks.map(()=>false));
+let current=preferred<0?1:preferred;
+$("pref").textContent=preferred<0?"还没选定路线，可以分别试读三份计划。":"访谈时倾向 "+letters[preferred]+" · "+rs[preferred].title+"。切换预览不会改变这项记录。";
+function plan(){
+ const r=rs[current];$("test").textContent=r.test;$("action").textContent=r.action;$("checks").replaceChildren();
+ const count=()=>{
+  $("progress").textContent="已完成 "+checks[current].filter(Boolean).length+" / "+r.tasks.length+" 项";
+  Array.from($("checks").children).forEach((e,j)=>{
+   const group=r.tasks.filter(t=>t[0]===j+1);
+   e.firstChild.textContent=["第 1–30 天","第 31–60 天","第 61–80 天","第 81–100 天"][j]+"　"+r.goals[j]+"　"+r.tasks.filter((t,i)=>t[0]===j+1&&checks[current][i]).length+"/"+group.length
+  })
+ };
+ r.goals.forEach((goal,j)=>{
+  const box=add($("checks"),"details");box.open=j===0;add(box,"summary");
+  r.tasks.forEach(([phase,day,min,task,proof],i)=>{
+   if(phase!==j+1)return;
+   const l=add(box,"label"),cb=add(l,"input");cb.type="checkbox";cb.checked=checks[current][i];
+   cb.onchange=()=>{checks[current][i]=cb.checked;count()};
+   add(l,"b","第 "+day+" 天 · "+(min??"待核")+" 分钟");
+   const s=add(l,"span",task);add(s,"small","验收　"+proof)
+  })
+ });count()
 }
-select(1);window.addEventListener("resize",()=>select(active));
-function count(){$("progress").textContent="已完成 "+document.querySelectorAll("input:checked").length+" / 3"}
-d.checks.forEach((t,i)=>{const l=add($("checks"),"label"),box=add(l,"input");box.type="checkbox";box.onchange=count;add(l,"b",(i+1)*30+" 天");add(l,"span",t)});count();
+const years=["当前","1年","2年","3年","4年","5年"],head=add($("annual"),"tr");
+["路线",...years].forEach(t=>add(head,"th",t));
+rs.forEach((r,i)=>{
+ const c=colors[i],title=letters[i]+" "+r.title;
+ for(const id of ["choices","tabs"]){
+  const btn=add($(id),"button","","",c);add(btn,"i");add(btn,"span",title);
+  if(id==="choices")add(btn,"b");
+  btn.onclick=()=>choose(i);
+  if(id==="choices")btn.onmouseenter=()=>choose(i)
+ }
+ const tr=add($("annual"),"tr","","",c);add(tr,"th",letters[i]);series[i].forEach(n=>add(tr,"td",fmt(n)));
+ add($("half"),"p",letters[i]+"　上半年 "+fmt(r.half[0])+" 万　/　下半年 "+fmt(r.half[1])+" 万","meta");
+ const a=add($("paths"),"article","","",c),btn=add(a,"button",title+"　↘ 看计划");
+ btn.onclick=()=>{choose(i);location.hash="go"};
+ const number=add(a,"div",fmt(totals[i]),"num");if(known(totals[i]))add(number,"em","万 / 五年");
+ const left=add(a,"div"),right=add(a,"div");
+ add(left,"b",r.life);add(left,"p",r.node);add(left,"p",r.basis);
+ add(right,"h3","不可逆代价");add(right,"p",r.cost);add(right,"h3","两年后最可能的死因");add(right,"p",r.death);
+ add(right,"h3","90 天止损红灯","bad");r.alerts.forEach(t=>add(right,"div",t,"item"))
+});
+const plot=$("plot"),motion=matchMedia("(prefers-reduced-motion: reduce)");
+let pos=5,playing=false,frame=0,prior=0,px,py,layers,clip,cursor,labels;
+function chart(){
+ const W=Math.max(280,plot.getBoundingClientRect().width),H=W<600?250:282;
+ const vals=series.flat().filter(known),lo=Math.floor(Math.min(0,...vals)),step=Math.ceil((Math.max(1,...vals)-lo)*2.5)/10;
+ px=j=>52+(W-77)*j/5;py=v=>H-34-(v-lo)*(H-64)/(4*step);
+ plot.replaceChildren();plot.setAttribute("viewBox","0 0 "+W+" "+H);
+ const defs=svg(plot,"defs",{}),cp=svg(defs,"clipPath",{id:"window"});
+ clip=svg(cp,"rect",{x:0,y:0,height:H,width:W});
+ for(let i=0;i<=4;i++){
+  const v=lo+i*step,y=py(v);
+  svg(plot,"line",{x1:41,x2:W-14,y1:y,y2:y,stroke:"var(--line)","stroke-dasharray":"3 5"});
+  txt(plot,34,y+4,fmt(v),"var(--sub)",11,"end")
+ }
+ years.forEach((t,i)=>txt(plot,px(i),H-7,t));
+ layers=series.map((s,i)=>{
+  const g=svg(plot,"g",{"clip-path":"url(#window)","data-route":i});
+  const path=s.map((v,j)=>known(v)?((j&&known(s[j-1]))?"L":"M")+px(j)+","+py(v):"").join(" ");
+  for(const width of [14,3])svg(g,"path",{d:path,stroke:width===14?"transparent":colors[i],"stroke-width":width,"stroke-linejoin":"round",fill:"none"});
+  s.forEach((v,j)=>{if(known(v))svg(g,"circle",{cx:px(j),cy:py(v),r:4,fill:colors[i],stroke:"var(--bg)","stroke-width":1.6})});
+  g.onclick=()=>choose(i);return g
+ });
+ cursor=svg(plot,"line",{y1:10,y2:H-34,stroke:"var(--sub)","stroke-dasharray":"4 5","pointer-events":"none"});
+ labels=svg(plot,"g",{"pointer-events":"none"});
+ layers.forEach(g=>g.dot=svg(labels,"circle",{r:6,stroke:"var(--bg)","stroke-width":2}));
+ draw()
+}
+function draw(){
+ const j=Math.floor(pos),x=px(pos);clip.setAttribute("width",x+(pos===5?8:1));cursor.setAttribute("x1",x);cursor.setAttribute("x2",x);
+ cursor.style.opacity=pos===5?0:1;
+ $("when").textContent=j?"第 "+j+" 年":"当前";
+ labels.querySelectorAll("text").forEach(e=>e.remove());
+ layers.forEach((g,i)=>{
+  const s=series[i],v=s[j],next=s[j+1],on=current===i;
+  g.setAttribute("opacity",on?1:.68);
+  $("choices").children[i].lastChild.textContent=fmt(v);
+  const dot=g.dot;
+  dot.style.display=known(v)&&(j===pos||known(next))?"":"none";
+  dot.setAttribute("fill",colors[i]);dot.setAttribute("cx",x);
+  if(known(v))dot.setAttribute("cy",py(j===pos?v:v+(next-v)*(pos-j)));
+  if(on)s.forEach((n,k)=>{
+   if(k>pos||!known(n))return;
+   const l=txt(labels,px(k),py(n)-13,fmt(n),colors[i],plot.clientWidth<600?11:14);
+   l.setAttribute("paint-order","stroke");l.setAttribute("stroke","var(--bg)");l.setAttribute("stroke-width",5)
+  })
+ })
+}
+function choose(i){
+ const changed=current!==i||!$('checks').children.length;
+ current=i;document.body.style.setProperty("--current",colors[i]);
+ for(const id of ["choices","tabs"])Array.from($(id).children).forEach((b,k)=>b.setAttribute("aria-pressed",String(i===k)));
+ $("note").textContent=letters[i]+"　"+rs[i].node;
+ plot.insertBefore(layers[i],cursor);if(changed)plan();draw()
+}
+function pause(){
+ playing=false;cancelAnimationFrame(frame);$("play").textContent=pos===5?"↻ 回放推演":"▷ 继续"
+}
+function tick(now){
+ if(!playing)return;
+ pos=Math.min(5,pos+(now-prior)/1350);prior=now;draw();
+ if(pos===5)pause();else frame=requestAnimationFrame(tick)
+}
+function play(){
+ if(playing){pause();return}
+ if(pos===5)pos=0;
+ playing=true;$("play").textContent="Ⅱ 暂停";prior=performance.now();draw();frame=requestAnimationFrame(tick)
+}
+function finish(){pos=5;pause();draw()}
+$("play").onclick=play;$("end").onclick=finish;
+window.addEventListener("resize",()=>{chart();choose(current)});
+motion.addEventListener("change",()=>{if(motion.matches)finish()});
+chart();choose(current);
+if(!motion.matches&&series.some(a=>a.slice(1).some(known)))play();
 </script></html>
